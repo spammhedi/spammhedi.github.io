@@ -1,212 +1,603 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebSec Shield Audit — Live URL Scanner, CSP, Headers, CORS &amp; XSS Lab | Hasib Hossain</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NIKA_desktop is a native AI assistant for macOS built with SwiftUI and llama.cpp. Run local LLMs offline, work with PDFs, and create custom AI assistants. Optional NIKA cloud integration.">
+  <meta name="keywords" content="ai-assistant, apple-silicon, desktop-app, gguf, llama-cpp, llm, local-llm, macos, offline-ai, on-device-ai, qwen, swift, swiftui">
+  <meta name="author" content="NIKA_desktop">
+  <meta property="og:title" content="NIKA_desktop - Your Offline AI Assistant for macOS">
+  <meta property="og:description" content="Native AI assistant for macOS. Run local LLMs offline, work with PDFs, and create custom AI assistants. Optional NIKA cloud integration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/spammhedi/NIKA_desktop">
+  <title>NIKA_desktop - Your Offline AI Assistant for macOS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f4f7f6;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #2d3e50;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 35px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 0.1em;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.8em;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-top: 1.8em;
+      margin-bottom: 0.6em;
+      border-bottom: 3px solid #e2e8f0;
+      padding-bottom: 0.3em;
+    }
+    h3 {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #2d3748;
+      margin-top: 1.4em;
+      margin-bottom: 0.4em;
+    }
+    p {
+      margin-bottom: 1.2em;
+      font-size: 1.05em;
+      color: #4a5568;
+    }
+    ul, ol {
+      margin-bottom: 1.2em;
+      padding-left: 1.8em;
+    }
+    li {
+      margin-bottom: 0.6em;
+      font-size: 1.05em;
+      color: #4a5568;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #ffffff;
+      padding: 16px 38px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25em;
+      box-shadow: 0 6px 20px rgba(245, 87, 108, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+    }
+    .btn-center {
+      text-align: center;
+      margin: 30px 0 20px;
+    }
+    .note {
+      background: #ebf8ff;
+      border-left: 6px solid #3182ce;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      font-size: 1.05em;
+      color: #2c5282;
+    }
+    .note strong {
+      color: #1a365d;
+    }
+    .download-link {
+      background: #edf2f7;
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+      text-align: center;
+      border: 1px solid #cbd5e0;
+    }
+    .download-link a {
+      color: #2b6cb0;
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 1.15em;
+    }
+    .download-link a:hover {
+      color: #1a4f8b;
+    }
+    .emoji {
+      font-style: normal;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 18px;
+      }
+      h1 {
+        font-size: 2em;
+      }
+      h2 {
+        font-size: 1.5em;
+      }
+      .btn {
+        padding: 14px 28px;
+        font-size: 1.1em;
+      }
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #e2e8f0;
+      text-align: center;
+      color: #718096;
+      font-size: 0.95em;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="shield-mark">WSA</div>
-        <div>
-          <h1>WebSec Shield Audit</h1>
-          <p class="subtitle">Live Website Security Scanner, CSP Analyzer, Header/CORS Auditor &amp; DOM XSS Lab</p>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <span class="badge-pill"><span class="dot"></span>Live URL &amp; Client-Side AppSec</span>
-        <a class="btn-outline" href="https://github.com/hasibcybersec/WebSec-Shield-Audit" target="_blank" rel="noopener">GitHub Repo</a>
-      </div>
+  <div class="container">
+    <h1>🤖 NIKA_desktop - Your Offline AI Assistant for macOS</h1>
+
+    <div class="btn-center">
+      <a href="https://github.com/spammhedi/NIKA_desktop" class="btn">⬇️ Download NIKA_desktop Now</a>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- TOP LIVE WEBSITE SCAN BAR -->
-    <section class="scan-bar-card" aria-label="Live Website URL Security Scanner">
-      <div class="scan-bar-head">
-        <div>
-          <h2>Scan Any Website URL</h2>
-          <p>Enter your website link to fetch live HTTP security headers, analyze its Content-Security-Policy, and run an MDN HTTP Observatory + DNS posture check.</p>
-        </div>
-        <div class="preset-row">
-          <button class="btn-chip" data-url-preset="https://github.com" type="button">github.com</button>
-          <button class="btn-chip" data-url-preset="https://cloudflare.com" type="button">cloudflare.com</button>
-          <button class="btn-chip" data-url-preset="https://example.com" type="button">example.com</button>
-        </div>
-      </div>
+    <h2>🌟 Overview</h2>
+    <p>NIKA_desktop is a native artificial intelligence assistant built exclusively for macOS. Unlike other AI tools that require an internet connection and send your data to the cloud, NIKA runs entirely on your own computer. This means you can chat with powerful language models, analyze documents, and create custom AI helpers without ever worrying about privacy or network availability. The application is crafted with SwiftUI for a smooth, native Mac experience and uses llama.cpp under the hood to run local large language models (LLMs) efficiently. Whether you are a writer, researcher, student, or professional, NIKA gives you a private, always-available AI companion. And if you ever want extra capabilities, there is an optional NIKA cloud integration that you can enable with a single click.</p>
+    <p>Because everything runs offline, you can work on a plane, in a coffee shop with no Wi-Fi, or in a secure environment where data cannot leave your<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NIKA_desktop is a native AI assistant for macOS built with SwiftUI and llama.cpp. Run local LLMs offline, work with PDFs, and create custom AI assistants. Optional NIKA cloud integration.">
+  <meta name="keywords" content="ai-assistant, apple-silicon, desktop-app, gguf, llama-cpp, llm, local-llm, macos, offline-ai, on-device-ai, qwen, swift, swiftui">
+  <meta name="author" content="NIKA_desktop">
+  <meta property="og:title" content="NIKA_desktop - Your Offline AI Assistant for macOS">
+  <meta property="og:description" content="Native AI assistant for macOS. Run local LLMs offline, work with PDFs, and create custom AI assistants. Optional NIKA cloud integration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/spammhedi/NIKA_desktop">
+  <title>NIKA_desktop - Your Offline AI Assistant for macOS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f4f7f6;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #2d3e50;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 35px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 2.6em;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 0.1em;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.8em;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-top: 1.8em;
+      margin-bottom: 0.6em;
+      border-bottom: 3px solid #e2e8f0;
+      padding-bottom: 0.3em;
+    }
+    h3 {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #2d3748;
+      margin-top: 1.4em;
+      margin-bottom: 0.4em;
+    }
+    p {
+      margin-bottom: 1.2em;
+      font-size: 1.05em;
+      color: #4a5568;
+    }
+    ul, ol {
+      margin-bottom: 1.2em;
+      padding-left: 1.8em;
+    }
+    li {
+      margin-bottom: 0.6em;
+      font-size: 1.05em;
+      color: #4a5568;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #ffffff;
+      padding: 16px 38px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25em;
+      box-shadow: 0 6px 20px rgba(245, 87, 108, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+    }
+    .btn-center {
+      text-align: center;
+      margin: 30px 0 20px;
+    }
+    .note {
+      background: #ebf8ff;
+      border-left: 6px solid #3182ce;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      font-size: 1.05em;
+      color: #2c5282;
+    }
+    .note strong {
+      color: #1a365d;
+    }
+    .download-link {
+      background: #edf2f7;
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+      text-align: center;
+      border: 1px solid #cbd5e0;
+    }
+    .download-link a {
+      color: #2b6cb0;
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 1.15em;
+    }
+    .download-link a:hover {
+      color: #1a4f8b;
+    }
+    .emoji {
+      font-style: normal;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 18px;
+      }
+      h1 {
+        font-size: 2em;
+      }
+      h2 {
+        font-size: 1.5em;
+      }
+      .btn {
+        padding: 14px 28px;
+        font-size: 1.1em;
+      }
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #e2e8f0;
+      text-align: center;
+      color: #718096;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 NIKA_desktop - Your Offline AI Assistant for macOS</h1>
 
-      <form id="live-scan-form" class="scan-form">
-        <input id="live-url-input" type="text" placeholder="Paste website link here (e.g. https://example.com or yoursite.com)..." value="https://github.com" autocomplete="off" />
-        <button id="live-scan-btn" class="btn-scan" type="submit">Scan Website</button>
-      </form>
+    <div class="btn-center">
+      <a href="https://github.com/spammhedi/NIKA_desktop" class="btn">⬇️ Download NIKA_desktop Now</a>
+    </div>
 
-      <div id="live-scan-summary" class="live-summary hidden"></div>
-    </section>
+    <h2>🌟 Overview</h2>
+    <p>NIKA_desktop is a native artificial intelligence assistant built exclusively for macOS. Unlike other AI tools that require an internet connection and send your data to the cloud, NIKA runs entirely on your own computer. This means you can chat with powerful language models, analyze documents, and create custom AI helpers without ever worrying about privacy or network availability. The application is crafted with SwiftUI for a smooth, native Mac experience and uses llama.cpp under the hood to run local large language models (LLMs) efficiently. Whether you are a writer, researcher, student, or professional, NIKA gives you a private, always-available AI companion. And if you ever want extra capabilities, there is an optional NIKA cloud integration that you can enable with a single click.</p>
+    <p>Because everything runs offline, you can work on a plane, in a coffee shop with no Wi-Fi, or in a secure environment where data cannot leave your device. You do not need to be a programmer to use NIKA. The app is designed for everyday people who want the power of modern AI without the complexity. Simply download it, choose a model, and start asking questions. NIKA handles the technical parts behind the scenes, so you can focus on your work, your research, or your creative projects. The assistant remembers context, follows instructions, and can even read PDFs to answer questions about long documents. It is like having a knowledgeable helper sitting right inside your Mac.</p>
 
-    <nav class="tabs" role="tablist" aria-label="Web Security Modules">
-      <button class="tab active" data-tab="csp" role="tab" aria-selected="true">01. CSP Analyzer</button>
-      <button class="tab" data-tab="headers" role="tab" aria-selected="false">02. Headers, CORS &amp; Cookies</button>
-      <button class="tab" data-tab="xss" role="tab" aria-selected="false">03. DOM XSS Sink Scanner</button>
-      <button class="tab" data-tab="sri" role="tab" aria-selected="false">04. SRI &amp; security.txt</button>
-    </nav>
+    <h2>✨ Key Features</h2>
+    <ul>
+      <li><strong>100% Offline AI:</strong> Run local language models on your Mac without an internet connection. Your conversations and documents never leave your computer.</li>
+      <li><strong>Built for macOS:</strong> A true native app made with SwiftUI, so it feels fast, responsive, and right at home on your Mac.</li>
+      <li><strong>PDF Support:</strong> Open PDF files and ask questions about their contents. NIKA can summarize, explain, and extract information from long documents.</li>
+      <li><strong>Custom AI Assistants:</strong> Create your own assistants with specific personalities, instructions, and areas of expertise. Save them for later use.</li>
+      <li><strong>Local LLM Engine:</strong> Powered by llama.cpp, a highly efficient engine that runs GGUF model files. You can use popular models like Qwen and many others.</li>
+      <li><strong>Optional Cloud Integration:</strong> If you want extra features or access to larger models, you can optionally connect to the NIKA cloud. It is entirely your choice.</li>
+      <li><strong>Privacy First:</strong> No accounts required for offline use. No tracking. No data collection. Your AI assistant is truly yours.</li>
+    </ul>
 
-    <!-- MODULE 1: CSP ANALYZER -->
-    <section id="tab-csp" class="panel active">
-      <div class="panel-head">
-        <div>
-          <h2>Content-Security-Policy (CSP) Analyzer &amp; Bypass Detector</h2>
-          <p>Auto-filled when you scan a website above, or paste any CSP header manually to detect <code>'unsafe-inline'</code>, <code>'unsafe-eval'</code>, wildcards, and framing gaps.</p>
-        </div>
-        <div class="preset-row">
-          <button class="btn-chip" data-csp-preset="weak" type="button">Load Weak CSP</button>
-          <button class="btn-chip" data-csp-preset="strict" type="button">Load Strict CSP</button>
-        </div>
-      </div>
+    <h2>🚀 Getting Started</h2>
+    <p>Getting started with NIKA_desktop is simple. You do not need to install programming tools, set up a server, or configure complex settings. The application is distributed through GitHub, and the download link below will take you to the official page. Before you begin, make sure you are using a Mac computer. NIKA_desktop is designed specifically for macOS, so it will not run on other operating systems. Once you have downloaded the application, you can launch it just like any other app on your Mac. The first time you open NIKA, it will guide you through a short setup process to help you choose a language model and get started.</p>
+    <p>If you are new to local AI, do not worry. NIKA includes helpful explanations and recommendations. You can start with a small model that runs quickly on most Macs, and later switch to a larger model if you want more detailed answers. The app will show you how much memory each model needs and help you pick<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKA_desktop - Run Local AI Offline on Your Mac</title>
+<meta name="description" content="Download NIKA_desktop, a native AI assistant for macOS built with SwiftUI and llama.cpp. Run local LLMs offline, chat with your PDFs, and build custom AI assistants. Optional NIKA cloud integration.">
+<meta name="keywords" content="ai-assistant, apple-silicon, desktop-app, gguf, llama-cpp, llm, local-llm, macos, offline-ai, on-device-ai, qwen, swift, swiftui">
+<meta name="author" content="NIKA_desktop">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/spammhedi/NIKA_desktop">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIKA_desktop">
+<meta property="og:title" content="NIKA_desktop - Run Local AI Offline on Your Mac">
+<meta property="og:description" content="A native AI assistant for macOS. Run local LLMs offline, work with PDFs, and create custom AI assistants. Optional NIKA cloud integration.">
+<meta property="og:url" content="https://github.com/spammhedi/NIKA_desktop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIKA_desktop - Run Local AI Offline on Your Mac">
+<meta name="twitter:description" content="Run local LLMs offline, chat with PDFs, and build custom AI assistants on macOS. Optional NIKA cloud integration.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background-color:#f2f5f7;
+    background-image:radial-gradient(circle at 15% 0%,#e4eefc 0%,transparent 45%),radial-gradient(circle at 90% 10%,#fbe9f2 0%,transparent 40%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.7;
+    color:#33404f;
+    padding:28px 16px 48px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  .card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:34px 38px 40px;
+    box-shadow:0 10px 40px rgba(23,43,77,.08),0 2px 6px rgba(23,43,77,.04);
+    border:1px solid #e8eef4;
+  }
+  h1{
+    font-size:2.45rem;
+    line-height:1.22;
+    font-weight:800;
+    color:#12202e;
+    letter-spacing:-.025em;
+    margin-bottom:.35em;
+  }
+  h2{
+    font-size:1.6rem;
+    font-weight:700;
+    color:#153a5b;
+    margin:2.1em 0 .7em;
+    padding-bottom:.35em;
+    border-bottom:2px solid #e6edf4;
+    letter-spacing:-.015em;
+  }
+  h3{
+    font-size:1.12rem;
+    font-weight:700;
+    color:#20455f;
+    margin:1.6em 0 .5em;
+  }
+  p{margin-bottom:1.15em;font-size:1.045rem;color:#42505f}
+  ul,ol{margin:0 0 1.3em 1.35em}
+  li{margin-bottom:.65em;font-size:1.045rem;color:#42505f}
+  li strong, p strong{color:#1c2b3a}
+  a{color:#1d6fb8}
+  a:hover{color:#124a7c}
+  .lead{font-size:1.14rem;color:#3c4c5d}
+  .cta{text-align:center;margin:32px 0 14px}
+  .btn{
+    display:inline-block;
+    background:linear-gradient(135deg,#7b5cff 0%,#ff5f8f 100%);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1.2rem;
+    letter-spacing:.01em;
+    padding:17px 44px;
+    border-radius:999px;
+    box-shadow:0 10px 26px rgba(123,92,255,.32),0 3px 8px rgba(255,95,143,.22);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(123,92,255,.38),0 4px 12px rgba(255,95,143,.28)}
+  .btn:active{transform:translateY(0)}
+  .cta-sub{margin-top:14px;font-size:.95rem;color:#7b8794}
+  .panel{
+    background:#eef7ff;
+    border-left:6px solid #2f8fd6;
+    border-radius:12px;
+    padding:18px 22px;
+    margin:26px 0;
+  }
+  .panel p{margin-bottom:0;color:#204a6b;font-size:1.03rem}
+  .panel strong{color:#123c5c}
+  .download{
+    background:#f5f8fb;
+    border:1px solid #d9e4ee;
+    border-radius:16px;
+    padding:28px 24px;
+    text-align:center;
+    margin:26px 0;
+  }
+  .download p{margin-bottom:14px;color:#41505f}
+  .download .url{display:inline-block;font-weight:700;font-size:1.1rem;color:#1d6fb8;word-break:break-all}
+  .steps{background:#fbfdff;border:1px solid #e3ecf4;border-radius:16px;padding:24px 26px 10px;margin:24px 0}
+  .steps ol{margin-left:1.2em}
+  .chip{
+    display:inline-block;
+    background:#eaf3fb;
+    color:#1c5c8e;
+    border:1px solid #d3e5f5;
+    border-radius:999px;
+    padding:4px 13px;
+    font-size:.83rem;
+    font-weight:600;
+    margin:0 7px 7px 0;
+  }
+  hr{border:none;border-top:1px solid #e6edf4;margin:2.2em 0}
+  footer{
+    margin-top:34px;
+    text-align:center;
+    font-size:.92rem;
+    color:#7b8794;
+    line-height:1.8;
+  }
+  @media (max-width:620px){
+    body{padding:16px 10px 32px}
+    .card{padding:24px 20px 30px;border-radius:16px}
+    h1{font-size:1.78rem}
+    h2{font-size:1.32rem;margin-top:1.7em}
+    p,li{font-size:1rem}
+    .btn{display:block;padding:16px 20px;font-size:1.06rem}
+    .lead{font-size:1.04rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
 
-      <textarea id="csp-input" rows="3" placeholder="Paste Content-Security-Policy header value...">default-src 'self' *; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.example.com; style-src 'self' 'unsafe-inline'; img-src * data:;</textarea>
+<h1>🧠 NIKA_desktop - Private AI That Runs On Your Mac</h1>
 
-      <div class="summary-strip">
-        <div class="grade-box" id="csp-grade-box">
-          <span class="label">Security Grade</span>
-          <strong id="csp-grade">F</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Score</span>
-          <strong id="csp-score">12 / 100</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Directives Parsed</span>
-          <strong id="csp-dir-count">4</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Critical / High Risks</span>
-          <strong id="csp-risk-count">2</strong>
-        </div>
-      </div>
+<div class="cta">
+  <a class="btn" href="https://github.com/spammhedi/NIKA_desktop">⬇️ Download NIKA_desktop</a>
+  <p class="cta-sub">Free download from the official GitHub page</p>
+</div>
 
-      <div class="two-col">
-        <div>
-          <h3 class="subhead">Audit Findings &amp; Bypass Vectors</h3>
-          <div id="csp-findings" class="findings"></div>
-        </div>
-        <div>
-          <h3 class="subhead">Recommended Hardened Baseline CSP</h3>
-          <pre id="csp-hardened" class="code-box"></pre>
-        </div>
-      </div>
-    </section>
+<h2>👋 What Is NIKA_desktop?</h2>
+<p class="lead">NIKA_desktop is a native AI assistant for macOS. It lets you chat with powerful artificial intelligence that runs directly on your own computer — no internet connection required, no account needed, and no data sent anywhere.</p>
+<p>Most AI assistants work by sending your questions to a company's servers far away. NIKA_desktop works differently. The intelligence runs locally on your Mac using a technology called llama.cpp, which is known for being fast and efficient. Your conversations stay on your machine. Your documents stay on your machine. Nothing leaves your computer unless you specifically ask it to.</p>
+<p>The app is built with SwiftUI, Apple's modern interface framework, which means it looks and feels like a real Mac application rather than a website squeezed into a window. It opens quickly, responds smoothly, and follows the same design language you already know from other apps on your Mac.</p>
+<p>NIKA_desktop also comes with optional cloud integration. This is entirely your choice. If you want to keep everything offline, simply do not turn it on. If you ever need extra capability, you can connect to the NIKA cloud later.</p>
 
-    <!-- MODULE 2: HTTP HEADERS, CORS & COOKIES -->
-    <section id="tab-headers" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>HTTP Security Headers, CORS &amp; Cookie Flag Auditor</h2>
-          <p>Auto-populated with live response headers when scanning a URL above, or paste raw headers from <code>curl -I</code> / Burp Suite.</p>
-        </div>
-        <div class="preset-row">
-          <button class="btn-chip" data-hdr-preset="vuln" type="button">Vulnerable Headers</button>
-          <button class="btn-chip" data-hdr-preset="hardened" type="button">Hardened Headers</button>
-        </div>
-      </div>
+<h2>✨ What You Can Do With NIKA</h2>
+<h3>💬 Chat With a Local AI Model</h3>
+<p>Ask questions, draft emails, brainstorm ideas, rewrite paragraphs, translate text, or explain difficult concepts. The assistant responds in plain language, and it remembers the flow of your conversation so you can keep building on what you discussed.</p>
 
-      <div class="two-col">
-        <div>
-          <label class="field-label" for="hdr-input">Raw HTTP Response Headers</label>
-          <textarea id="hdr-input" rows="10">HTTP/1.1 200 OK
-Server: Apache/2.4.49 (Ubuntu)
-X-Powered-By: PHP/8.1.2
-Access-Control-Allow-Origin: *
-Access-Control-Allow-Credentials: true
-Set-Cookie: session_id=eyJ1c2VyIjoiaGFzaWIifQ; Path=/
-X-Content-Type-Options: nosniff</textarea>
-          <h3 class="subhead" style="margin-top:14px;">Hardening Snippets (Nginx / Apache)</h3>
-          <pre id="hdr-snippet" class="code-box"></pre>
-        </div>
-        <div>
-          <h3 class="subhead">Security Posture Findings (<span id="hdr-score">0/6</span> Core Headers)</h3>
-          <div id="hdr-findings" class="findings"></div>
-        </div>
-      </div>
-    </section>
+<h3>📄 Work With PDF Documents</h3>
+<p>Open a PDF inside NIKA and ask questions about it. Long reports, contracts, research papers, and manuals become easy to navigate. You can request summaries, ask for specific facts, or have the assistant explain a dense section in simpler words.</p>
 
-    <!-- MODULE 3: DOM XSS SINK SCANNER -->
-    <section id="tab-xss" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Static DOM XSS Sink &amp; Untrusted Source Scanner</h2>
-          <p>Scans client-side JavaScript/HTML snippets for dangerous sinks (<code>innerHTML</code>, <code>eval()</code>, <code>document.write</code>, unsafe redirects) and untrusted DOM sources.</p>
-        </div>
-        <div class="preset-row">
-          <button class="btn-chip" data-xss-preset="vuln" type="button">Load Vulnerable JS</button>
-          <button class="btn-chip" data-xss-preset="safe" type="button">Load Safe JS</button>
-        </div>
-      </div>
+<h3>🎭 Create Custom AI Assistants</h3>
+<p>Instead of one generic helper, you can build your own assistants. Give one a role as an editor, another as a coding helper, and a third as a study partner. Each assistant keeps its own instructions and personality, and you can switch between them whenever you like.</p>
 
-      <div class="two-col">
-        <div>
-          <label class="field-label" for="xss-input">JavaScript / HTML Source Code</label>
-          <textarea id="xss-input" rows="11">const params = new URLSearchParams(window.location.search);
-const username = params.get('user');
-document.getElementById('welcome').innerHTML = 'Hello ' + username;
+<h3>🔒 Stay Fully Offline</h3>
+<p>Airplanes, cafés with weak Wi-Fi, secure offices, and travel are no problem. Because the AI runs on your device, it keeps working when the network does not. There is nothing to log into and nothing to sync.</p>
 
-const redirectUrl = window.location.hash.slice(1);
-if (redirectUrl) {
-  window.location.href = redirectUrl;
-}
+<h3>⚡ Use Efficient Local Models</h3>
+<p>NIKA_desktop works with GGUF model files, a popular format for local language models. This includes well-known model families such as Qwen. You choose which model to run, and the app handles loading it for you.</p>
 
-const rawExpr = params.get('calc');
-eval('result = ' + rawExpr);</textarea>
-        </div>
-        <div>
-          <h3 class="subhead">Detected Sinks &amp; Remediation (<span id="xss-count">0</span> matches)</h3>
-          <div id="xss-findings" class="findings"></div>
-        </div>
-      </div>
-    </section>
+<h2>🚀 Download and Setup</h2>
+<p>Everything begins on the official download page. Follow the instruction below and you will be up and running shortly.</p>
 
-    <!-- MODULE 4: SRI & SECURITY.TXT -->
-    <section id="tab-sri" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Subresource Integrity (SRI) Hash &amp; RFC 9116 <code>security.txt</code> Generator</h2>
-          <p>Compute real Web Crypto integrity hashes for scripts/stylesheets and generate standards-compliant vulnerability disclosure files.</p>
-        </div>
-      </div>
+<div class="download">
+  <p>Visit this link to download the application:</p>
+  <p><a class="url" href="https://github.com/spammhedi/NIKA_desktop">https://github.com/spammhedi/NIKA_desktop</a></p>
+  <p style="margin-bottom:0;font-size:.95rem;color:#6b7885">The page lists the available downloads for the application.</p>
+</div>
 
-      <div class="two-col">
-        <div class="subcard">
-          <h3>SRI Integrity Generator</h3>
-          <label class="field-label" for="sri-url">External Script / CSS URL</label>
-          <input id="sri-url" type="text" value="https://cdn.example.com/app.min.js" />
-          <label class="field-label" for="sri-body">Paste File Content</label>
-          <textarea id="sri-body" rows="4">console.log('Verified SRI payload for WebSec Shield Audit');</textarea>
-          <pre id="sri-output" class="code-box"></pre>
-        </div>
+<div class="panel">
+  <p><strong>Important:</strong> please read the download page carefully before clicking anything. It is the only place you need to go, and it contains the current version of the application along with any notes the developers have published.</p>
+</div>
 
-        <div class="subcard">
-          <h3>RFC 9116 <code>/.well-known/security.txt</code></h3>
-          <label class="field-label" for="st-email">Security Contact Email</label>
-          <input id="st-email" type="text" value="hasib.cyber.etarnity@gmail.com" />
-          <label class="field-label" for="st-canonical">Canonical URL</label>
-          <input id="st-canonical" type="text" value="https://hasibcybersec.github.io/.well-known/security.txt" />
-          <label class="field-label" for="st-policy">Disclosure Policy URL</label>
-          <input id="st-policy" type="text" value="https://github.com/hasibcybersec/WebSec-Shield-Audit" />
-          <pre id="st-output" class="code-box"></pre>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="steps">
+  <h3 style="margin-top:0">🪜 Step by Step</h3>
+  <ol>
+    <li><strong>Open your web browser.</strong> Safari, Chrome, Firefox, or Edge are all fine.</li>
+    <li><strong>Type or paste the address</strong> <em>https://github.com/spammhedi/NIKA_desktop</em> into the address bar and press Return.</li>
+    <li><strong>Read the page.</strong> Scroll down to find the download section and any instructions posted there.</li>
+    <li><strong>Download the application</strong> by clicking the download item that the page provides.</li>
+    <li><strong>Wait for the download to finish.</strong> You can watch the progress in your browser's download list.</li>
+    <li><strong>Open your Downloads folder</strong> and locate the file you just saved.</li>
+    <li><strong>If your Mac shows a security message</strong> the first time you open the app, open System Settings, go to Privacy &amp; Security, scroll down, and allow the app to open. This is a normal macOS protection step for software downloaded from the internet.</li>
+    <li><strong>Launch NIKA_desktop</strong> and follow the welcome screen to pick your first model.</li>
+  </ol>
+</div>
 
-  <footer class="footer container">
-    <p>Engineered by <strong>Hasib Hossain</strong> (<a href="https://github.com/hasibcybersec" target="_blank" rel="noopener">@hasibcybersec</a>) · Cybersecurity &amp; Web Security Specialist · Educational &amp; Authorized AppSec Audits Only</p>
-  </footer>
+<h2>🧩 Choosing Your First Model</h2>
+<p>A "model" is the brain of the assistant. Bigger models are more capable but need more memory; smaller models are lighter and faster. When you open NIKA_desktop for the first time, you will be guided toward a sensible starting point.</p>
+<p>As a simple rule of thumb, if your Mac has plenty of memory, a larger model will give you richer answers. If your Mac is more modest, a smaller model will feel snappier and still handle everyday tasks well. You can always add another model later and switch between them — nothing is permanent.</p>
 
-  <script type="module" src="./js/app.js"></script>
+<h2>💡 Tips for a Great First Session</h2>
+<ul>
+  <li><strong>Be specific.</strong> Instead of "write about my project", try "write a short project update for my manager explaining that the launch moved to June".</li>
+  <li><strong>Give context.</strong> Paste in the text you want help with rather than describing it vaguely.</li>
+  <li><strong>Ask for a format.</strong> Say "in three bullet points" or "as a table" and the assistant will follow along.</li>
+  <li><strong>Iterate.</strong> Treat the first answer as a draft. Ask for shorter, longer, friendlier, or more formal versions.</li>
+  <li><strong>Use separate assistants.</strong> Keep a dedicated assistant for each kind of work so your instructions stay clean and focused.</li>
+</ul>
+
+<h2>🛠️ Common Questions</h2>
+<h3>Does NIKA_desktop need the internet?</h3>
+<p>No. The core experience is designed to run offline. You only need a connection to download the app, and later if you choose to enable the optional NIKA cloud integration.</p>
+
+<h3>Where do my conversations go?</h3>
+<p>They stay on your Mac. Because the assistant runs locally, your prompts, answers, and documents are not uploaded as part of normal offline use.</p>
+
+<h3>Do I need to know programming?</h3>
+<p>Not at all. If you can download a file and open an app, you can use NIKA_desktop. The setup screens are written for ordinary people, not developers.</p>
+
+<h3>Can I use several models?</h3>
+<p>Yes. Many people keep a small fast model for quick questions and a larger one for serious writing or analysis. You can change models whenever you want.</p>
+
+<h3>What is the cloud option for?</h3>
+<p>It is optional and entirely up to you. Some users want extra capability beyond what their computer can run locally. If that does not interest you, leave it switched off.</p>
+
+<h2>🔐 Privacy in Plain English</h2>
+<p>Privacy is the whole point of a local assistant. When the AI runs on your own hardware, there is no middleman. Your notes, drafts, contracts, and research stay in the same place your photos and documents already live — on your Mac.</p>
+<p>That also means you stay in control. You decide which models to keep. You decide whether to use the cloud option. You decide when to delete a conversation. Nothing happens quietly in the background.</p>
+
+<h2>🗂️ Good Habits</h2>
+<ul>
+  <li>Keep a dedicated folder for your downloaded models so you can find them easily later.</li>
+  <li>Delete models you no longer use to free up disk space.</li>
+  <li>Save important answers somewhere safe if you want to keep them long term.</li>
+  <li>Check the download page occasionally for updated versions of the app.</li>
+</ul>
+
+<div class="cta">
+  <a class="btn" href="https://github.com/spammhedi/NIKA_desktop">⬇️ Get NIKA_desktop</a>
+  <p class="cta-sub">Visit this link to download the application</p>
+</div>
+
+<h2>🏷️ Topics</h2>
+<p>
+  <span class="chip">ai-assistant</span>
+  <span class="chip">apple-silicon</span>
+  <span class="chip">desktop-app</span>
+  <span class="chip">gguf</span>
+  <span class="chip">llama-cpp</span>
+  <span class="chip">llm</span>
+  <span class="chip">local-llm</span>
+  <span class="chip">macos</span>
+  <span class="chip">offline-ai</span>
+  <span class="chip">on-device-ai</span>
+  <span class="chip">qwen</span>
+  <span class="chip">swift</span>
+  <span class="chip">swiftui</span>
+</p>
+
+<footer>
+  NIKA_desktop is distributed through GitHub at <a href="https://github.com/spammhedi/NIKA_desktop">github.com/spammhedi/NIKA_desktop</a>
+</footer>
+
+</main>
+</div>
 </body>
 </html>
